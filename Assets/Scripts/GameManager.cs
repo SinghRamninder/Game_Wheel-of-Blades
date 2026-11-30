@@ -29,8 +29,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float roundDuration = 60f;
     [SerializeField] private float timeBetweenRounds = 3f;
 
-    private HealthAndDamage fighter1Health;
-    private HealthAndDamage fighter2Health;
+    private FighterHealth fighter1Health;
+    private FighterHealth fighter2Health;
 
     private int currentRound = 0;
     private int fighter1Wins = 0;
@@ -47,8 +47,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        fighter1Health = fighter1.GetComponent<HealthAndDamage>();
-        fighter2Health = fighter2.GetComponent<HealthAndDamage>();
+        fighter1Health = fighter1.GetComponent<FighterHealth>();
+        fighter2Health = fighter2.GetComponent<FighterHealth>();
         fighter1RoundIndicator.SetWins(0);
         fighter2RoundIndicator.SetWins(0);
         StartRound();
@@ -183,8 +183,8 @@ public class GameManager : MonoBehaviour
 
     private Fighters GetWinnerByHealth()
     {
-        if (fighter1Health.CurrentHealth > fighter2Health.CurrentHealth) return fighter1;
-        if (fighter2Health.CurrentHealth > fighter1Health.CurrentHealth) return fighter2;
+        if (fighter1Health.HealthLeft > fighter2Health.HealthLeft) return fighter1;
+        if (fighter2Health.HealthLeft > fighter1Health.HealthLeft) return fighter2;
         return null;
     }
 

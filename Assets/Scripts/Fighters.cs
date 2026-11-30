@@ -338,7 +338,7 @@ public class Fighters : MonoBehaviour
         return (walkAngle - opponent.walkAngle) * wheelController.radius;
     }
 
-    private bool CanMove => State == CombatState.Idle || State == CombatState.Attacking || State == CombatState.Countering || State == CombatState.Parrying;
+    private bool CanMove => State == CombatState.Idle || State == CombatState.Attacking || State == CombatState.Countering || State == CombatState.Parrying || State == CombatState.Staggered;
 
     private void FixedUpdate()
     {

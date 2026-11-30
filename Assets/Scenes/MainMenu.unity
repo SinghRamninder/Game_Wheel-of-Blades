@@ -10247,7 +10247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7f80b979fa90af4a932e02a6381bf6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  scneneToLoad: SampleScene
+  scneneToLoad: Hit based
   mainMenuObject: {fileID: 165573094}
   creditsMenuObject: {fileID: 96933166}
   optionsMenuObject: {fileID: 1879965699}

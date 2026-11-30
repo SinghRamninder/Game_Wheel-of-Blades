@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthAndDamage : MonoBehaviour
+public class HealthAndDamage : FighterHealth
 {
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private GameObject bloodEffectPrefab;
@@ -21,7 +21,8 @@ public class HealthAndDamage : MonoBehaviour
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
-    public bool IsDead => currentHealth <= 0f;
+    public override bool IsDead => currentHealth <= 0f;
+    public override float HealthLeft => currentHealth / maxHealth;
 
     private void Start()
     {
@@ -60,7 +61,7 @@ public class HealthAndDamage : MonoBehaviour
         }
     }
 
-    public void ResetHealth()
+    public override void ResetHealth()
     {
         currentHealth = maxHealth;
         applyDamage = false;
@@ -74,7 +75,7 @@ public class HealthAndDamage : MonoBehaviour
         TakeDamage(damage, transform.position + Vector3.up * 0.5f, Vector3.zero);
     }
 
-    public void TakeDamage(float damage, Vector3 hitPoint, Vector3 hitDirection)
+    public override void TakeDamage(float damage, Vector3 hitPoint, Vector3 hitDirection)
     {
         if (IsDead) return;
 

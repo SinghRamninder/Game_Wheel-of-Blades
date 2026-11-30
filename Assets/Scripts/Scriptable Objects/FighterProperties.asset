@@ -28,4 +28,4 @@ MonoBehaviour:
   attackImpusle: 1
   counterAttackDamage: 15
   counterAttackImpusle: 3
-  recoil: 0.4
+  recoil: 0
