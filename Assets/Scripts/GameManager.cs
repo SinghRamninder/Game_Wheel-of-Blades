@@ -14,6 +14,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private RoundIndicator fighter2RoundIndicator;
     [SerializeField] private VictoryScreen victoryScreen;
 
+    [Header("Game Mode")]
+    [SerializeField] private GameObject fullHealthHud;
+    [SerializeField] private GameObject hitBasedHud;
+    [SerializeField] private RoundIndicator fighter1HitRoundIndicator;
+    [SerializeField] private RoundIndicator fighter2HitRoundIndicator;
+
     [Header("Music")]
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioClip normalFightMusic;
@@ -45,10 +51,32 @@ public class GameManager : MonoBehaviour
     private bool victoryShown = false;
     private bool musicFadingOut = false;
 
+    private void Awake()
+    {
+        bool hitBased = FighterHealth.Mode == FighterHealth.GameMode.HitBased;
+
+        UseHealth(fighter1, hitBased);
+        UseHealth(fighter2, hitBased);
+        fullHealthHud.SetActive(!hitBased);
+        hitBasedHud.SetActive(hitBased);
+
+        if (hitBased)
+        {
+            fighter1RoundIndicator = fighter1HitRoundIndicator;
+            fighter2RoundIndicator = fighter2HitRoundIndicator;
+        }
+    }
+
+    private void UseHealth(Fighters fighter, bool hitBased)
+    {
+        fighter.GetComponent<HealthAndDamage>().enabled = !hitBased;
+        fighter.GetComponent<HitBasedHealth>().enabled = hitBased;
+    }
+
     private void Start()
     {
-        fighter1Health = fighter1.GetComponent<FighterHealth>();
-        fighter2Health = fighter2.GetComponent<FighterHealth>();
+        fighter1Health = FighterHealth.GetActive(fighter1.gameObject);
+        fighter2Health = FighterHealth.GetActive(fighter2.gameObject);
         fighter1RoundIndicator.SetWins(0);
         fighter2RoundIndicator.SetWins(0);
         StartRound();

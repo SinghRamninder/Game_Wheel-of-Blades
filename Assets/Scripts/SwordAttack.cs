@@ -223,7 +223,7 @@ public class SwordAttack : MonoBehaviour
         if (hasHit || onGoingParry) return;
         if (other.gameObject == owner || !other.CompareTag("Pirate")) return;
 
-        FighterHealth opponentHealth = other.GetComponent<FighterHealth>();
+        FighterHealth opponentHealth = FighterHealth.GetActive(other.gameObject);
         if (opponentHealth == null || opponentHealth.IsDead) return;
 
         hasHit = true;
