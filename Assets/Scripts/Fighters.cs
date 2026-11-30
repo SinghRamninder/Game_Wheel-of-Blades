@@ -13,6 +13,8 @@ public class Fighters : MonoBehaviour
     private const string WalkForwardState = "WalkForward";
     private const string WalkBackState = "WalkBack";
     private static readonly string[] AttackStates = { "Attack1", "Attack2" };
+    private const string LegsLayer = "Legs";
+    private const float LegsFadeTime = 0.15f;
 
     public FighterProperties fighterProperties;
     [SerializeField] private WheelController wheelController;
@@ -57,6 +59,11 @@ public class Fighters : MonoBehaviour
     private bool canFight = true;
     private int walkDirection = 0;
 
+    private int legsLayer = -1;
+    private int legsDirection = 0;
+    private float legsWeight = 0f;
+    private float legsTargetWeight = 0f;
+
     private void Start()
     {
         startPosition = transform.position;
@@ -66,11 +73,14 @@ public class Fighters : MonoBehaviour
         if (animator != null){
             animator.SetBool("Mirror", mirrorAnimations);
             animator.SetFloat("WalkSpeed", fighterProperties.moveSpeed / walkAnimationSpeed);
+            legsLayer = animator.GetLayerIndex(LegsLayer);
         }
     }
 
     private void Update()
     {
+        FadeLegsLayer();
+        UpdateLegsAnimation();
         if (State == CombatState.Dead || !canFight) return;
 
         ReadMovementInput();
@@ -94,19 +104,23 @@ public class Fighters : MonoBehaviour
         UpdateCounterAttackWindow();
         UpdateActionEnd();
         UpdateWalkAnimation();
+        UpdateLegsAnimation();
+    }
+
+    private int MoveDirection()
+    {
+        float input = GetInput();
+        if (input == 0f) return 0;
+
+        float facing = Mathf.Sign(transform.forward.x);
+        return (int)Mathf.Sign(input * facing);
     }
 
     private void UpdateWalkAnimation()
     {
         if (State != CombatState.Idle) return;
 
-        float facing = Mathf.Sign(transform.forward.x);
-        int direction = (int)Mathf.Sign(GetInput() * facing);
-        if (GetInput() == 0f)
-        {
-            direction = 0;
-        }
-
+        int direction = MoveDirection();
         if (direction == walkDirection) return;
         walkDirection = direction;
 
@@ -122,6 +136,38 @@ public class Fighters : MonoBehaviour
         {
             PlayState(IdleState, 0.15f);
         }
+    }
+
+    private void UpdateLegsAnimation()
+    {
+        int direction = 0;
+        if (State == CombatState.Attacking || State == CombatState.Countering || State == CombatState.Parrying)
+        {
+            direction = MoveDirection();
+        }
+
+        if (direction == legsDirection) return;
+        legsDirection = direction;
+
+        if (animator == null || legsLayer < 0) return;
+
+        if (direction > 0)
+        {
+            animator.CrossFadeInFixedTime(WalkForwardState, LegsFadeTime, legsLayer);
+        }
+        else if (direction < 0)
+        {
+            animator.CrossFadeInFixedTime(WalkBackState, LegsFadeTime, legsLayer);
+        }
+        legsTargetWeight = direction != 0 ? 1f : 0f;
+    }
+
+    private void FadeLegsLayer()
+    {
+        if (animator == null || legsLayer < 0) return;
+
+        legsWeight = Mathf.MoveTowards(legsWeight, legsTargetWeight, Time.deltaTime / LegsFadeTime);
+        animator.SetLayerWeight(legsLayer, legsWeight);
     }
 
     private void ReadMovementInput()
@@ -292,7 +338,7 @@ public class Fighters : MonoBehaviour
         return (walkAngle - opponent.walkAngle) * wheelController.radius;
     }
 
-    private bool CanMove => State == CombatState.Idle;
+    private bool CanMove => State == CombatState.Idle || State == CombatState.Attacking || State == CombatState.Countering || State == CombatState.Parrying;
 
     private void FixedUpdate()
     {

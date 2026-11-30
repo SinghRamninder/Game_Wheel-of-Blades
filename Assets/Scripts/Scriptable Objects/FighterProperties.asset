@@ -20,9 +20,9 @@ MonoBehaviour:
   fallAngleDegree: 70
   attackRange: 0.8
   parryWindow: 0.3
-  counterParryWindow: 0.15
+  counterParryWindow: 0.2
   parryInputBuffer: 0.12
-  parryImpusle: 0.33
+  parryImpusle: 0.43
   counterAttackWindow: 0.54
   attackDamage: 10
   attackImpusle: 1

@@ -9,6 +9,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject mainMenuObject;
     [SerializeField] private GameObject creditsMenuObject;
     [SerializeField] private GameObject optionsMenuObject;
+    [SerializeField] private GameObject controlsMenuObject;
 
     public void Play()
     {
@@ -27,12 +28,22 @@ public class MainMenu : MonoBehaviour
         optionsMenuObject.SetActive(true);
     }
 
+    public void Controls()
+    {
+        mainMenuObject.SetActive(false);
+        controlsMenuObject.SetActive(true);
+    }
+
     public void Back()
     {
         creditsMenuObject.SetActive(false);
         if (optionsMenuObject != null)
         {
             optionsMenuObject.SetActive(false);
+        }
+        if (controlsMenuObject != null)
+        {
+            controlsMenuObject.SetActive(false);
         }
         mainMenuObject.SetActive(true);
     }

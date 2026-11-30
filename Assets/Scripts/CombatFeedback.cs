@@ -3,6 +3,7 @@ using UnityEngine;
 public class CombatFeedback : MonoBehaviour
 {
     private static CombatFeedback instance;
+    private static bool hitStopEnabled = false;
     private float hitStopEndTime = -1f;
 
     private const int VoiceCount = 8;
@@ -23,6 +24,8 @@ public class CombatFeedback : MonoBehaviour
 
     public static void HitStop(float duration, float timeScale = 0.05f)
     {
+        if (!hitStopEnabled) return;
+
         CombatFeedback feedback = Instance;
         feedback.hitStopEndTime = Mathf.Max(feedback.hitStopEndTime, Time.unscaledTime + duration);
         Time.timeScale = timeScale;
